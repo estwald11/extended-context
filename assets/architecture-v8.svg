@@ -167,7 +167,6 @@
       <text x="66" y="95" text-anchor="middle" class="chip">piece N</text>
     </g>
   </g>
-  <text x="116" y="220" text-anchor="middle" class="sub">kept intact</text>
 
   <!-- CENTER: 4 Subagent Cards (slots sit empty until the actual folder pieces dock into them) -->
   <g>
