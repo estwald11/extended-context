@@ -62,19 +62,19 @@
         100% { opacity: 1; }
       }
 
-      /* Question dots fan from Orchestrator (x=728, y=148) to ALL 4 subagents (x=518) */
-      @keyframes ask1 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-210px, -72px); } 73%, 100% { opacity: 0; transform: translate(-210px, -72px); } }
-      @keyframes ask2 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-210px, -24px); } 73%, 100% { opacity: 0; transform: translate(-210px, -24px); } }
-      @keyframes ask3 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-210px, 24px); } 73%, 100% { opacity: 0; transform: translate(-210px, 24px); } }
-      @keyframes ask4 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-210px, 72px); } 73%, 100% { opacity: 0; transform: translate(-210px, 72px); } }
+      /* Question dots fan from Orchestrator (x=722, y=148) to ALL 4 subagents (x=534) */
+      @keyframes ask1 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-188px, -72px); } 73%, 100% { opacity: 0; transform: translate(-188px, -72px); } }
+      @keyframes ask2 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-188px, -24px); } 73%, 100% { opacity: 0; transform: translate(-188px, -24px); } }
+      @keyframes ask3 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-188px, 24px); } 73%, 100% { opacity: 0; transform: translate(-188px, 24px); } }
+      @keyframes ask4 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-188px, 72px); } 73%, 100% { opacity: 0; transform: translate(-188px, 72px); } }
 
       /* Step 4: YES glow and return, NO dim */
       @keyframes hitRing { 0%, 72% { stroke: #30363d; } 76%, 93% { stroke: #3fb950; } 98%, 100% { stroke: #30363d; } }
       @keyframes dimNode { 0%, 72% { opacity: 1; } 76%, 93% { opacity: 0.35; } 98%, 100% { opacity: 1; } }
       @keyframes badgeOn { 0%, 73% { opacity: 0; } 77%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
 
-      @keyframes ret1 { 0%, 76% { opacity: 0; transform: translate(0, 0); } 79% { opacity: 1; } 92% { opacity: 1; transform: translate(210px, 72px); } 96%, 100% { opacity: 0; transform: translate(210px, 72px); } }
-      @keyframes ret3 { 0%, 78% { opacity: 0; transform: translate(0, 0); } 81% { opacity: 1; } 94% { opacity: 1; transform: translate(210px, -24px); } 98%, 100% { opacity: 0; transform: translate(210px, -24px); } }
+      @keyframes ret1 { 0%, 76% { opacity: 0; transform: translate(0, 0); } 79% { opacity: 1; } 92% { opacity: 1; transform: translate(188px, 72px); } 96%, 100% { opacity: 0; transform: translate(188px, 72px); } }
+      @keyframes ret3 { 0%, 78% { opacity: 0; transform: translate(0, 0); } 81% { opacity: 1; } 94% { opacity: 1; transform: translate(188px, -24px); } 98%, 100% { opacity: 0; transform: translate(188px, -24px); } }
 
       /* Step bar highlights */
       @keyframes st1 { 0%, 24% { fill: #f0883e; } 25%, 100% { fill: #6e7681; } }
@@ -132,8 +132,8 @@
 
   <!-- Column Headers -->
   <text x="116" y="34" text-anchor="middle" class="lbl">Project Folder</text>
-  <text x="448" y="34" text-anchor="middle" class="lbl">Subagents <tspan class="sub">(Muse Ember 1.1 Low)</tspan></text>
-  <text x="774" y="34" text-anchor="middle" class="lbl">Orchestrator <tspan class="sub">(Helium Mid)</tspan></text>
+  <text x="456" y="34" text-anchor="middle" class="lbl">Muse Ember 1.1 Low</text>
+  <text x="774" y="34" text-anchor="middle" class="lbl">Gemini Helium Medium</text>
 
   <!-- Subtle wires: Folder -> Subagents -->
   <path d="M 184 113 C 280 113, 280 76, 378 76" class="wire"/>
@@ -142,10 +142,10 @@
   <path d="M 184 179 C 280 179, 280 220, 378 220" class="wire"/>
 
   <!-- Subtle wires: Subagents <-> Orchestrator -->
-  <path d="M 518 76 C 620 76, 620 148, 728 148" class="wire"/>
-  <path d="M 518 124 C 620 124, 620 148, 728 148" class="wire"/>
-  <path d="M 518 172 C 620 172, 620 148, 728 148" class="wire"/>
-  <path d="M 518 220 C 620 220, 620 148, 728 148" class="wire"/>
+  <path d="M 534 76 C 626 76, 626 148, 722 148" class="wire"/>
+  <path d="M 534 124 C 626 124, 626 148, 722 148" class="wire"/>
+  <path d="M 534 172 C 626 172, 626 148, 722 148" class="wire"/>
+  <path d="M 534 220 C 626 220, 626 148, 722 148" class="wire"/>
 
   <!-- LEFT: Intact Project Folder (ALWAYS stays in its place with all 4 layers) -->
   <g transform="translate(50, 88)">
@@ -171,34 +171,34 @@
 
   <!-- CENTER: 4 Subagent Cards (slots sit empty until the actual folder pieces dock into them) -->
   <g>
-    <rect x="378" y="58" width="140" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8" class="hr"/>
+    <rect x="378" y="58" width="156" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8" class="hr"/>
     <rect x="386" y="65" width="34" height="22" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1" stroke-dasharray="3 2"/>
-    <text x="430" y="80" class="sub">A01</text>
-    <text x="502" y="80" text-anchor="end" class="lbl bo" style="fill:#3fb950;">✓</text>
+    <text x="428" y="80" class="sub">Subagent 1</text>
+    <text x="520" y="80" text-anchor="end" class="lbl bo" style="fill:#3fb950;">✓</text>
   </g>
 
   <g class="dn">
-    <rect x="378" y="106" width="140" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8"/>
+    <rect x="378" y="106" width="156" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8"/>
     <rect x="386" y="113" width="34" height="22" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1" stroke-dasharray="3 2"/>
-    <text x="430" y="128" class="sub">A02</text>
-    <text x="502" y="128" text-anchor="end" class="sub bo">NO</text>
+    <text x="428" y="128" class="sub">Subagent 2</text>
+    <text x="520" y="128" text-anchor="end" class="sub bo">NO</text>
   </g>
 
   <g>
-    <rect x="378" y="154" width="140" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8" class="hr"/>
+    <rect x="378" y="154" width="156" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8" class="hr"/>
     <rect x="386" y="161" width="34" height="22" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1" stroke-dasharray="3 2"/>
-    <text x="430" y="176" class="sub">A03</text>
-    <text x="502" y="176" text-anchor="end" class="lbl bo" style="fill:#3fb950;">✓</text>
+    <text x="428" y="176" class="sub">Subagent 3</text>
+    <text x="520" y="176" text-anchor="end" class="lbl bo" style="fill:#3fb950;">✓</text>
   </g>
 
   <g class="dn">
-    <rect x="378" y="202" width="140" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8"/>
+    <rect x="378" y="202" width="156" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8"/>
     <rect x="386" y="209" width="34" height="22" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1" stroke-dasharray="3 2"/>
-    <text x="430" y="224" class="sub">Axx</text>
-    <text x="502" y="224" text-anchor="end" class="sub bo">NO</text>
+    <text x="428" y="224" class="sub">Subagent N</text>
+    <text x="520" y="224" text-anchor="end" class="sub bo">NO</text>
   </g>
 
-  <text x="448" y="258" text-anchor="middle" class="sub" style="fill:#3fb950;">Σ = 100% of folder</text>
+  <text x="456" y="258" text-anchor="middle" class="sub" style="fill:#3fb950;">Σ = 100% of folder</text>
 
   <!-- COPIES of the 4 folder slices fly out and dock into subagent slots (original stays inside folder!) -->
   <g class="sl1">
@@ -225,20 +225,20 @@
 
   <!-- RIGHT: Orchestrator Node -->
   <g>
-    <circle cx="774" cy="148" r="46" fill="#111c2d" stroke="#388bfd" stroke-width="2.2"/>
-    <text x="774" y="145" text-anchor="middle" class="lbl">ask()</text>
-    <text x="774" y="162" text-anchor="middle" class="sub">MCP tool</text>
+    <circle cx="774" cy="148" r="52" fill="#111c2d" stroke="#388bfd" stroke-width="2.2"/>
+    <text x="774" y="145" text-anchor="middle" class="lbl">Orchestrator</text>
+    <text x="774" y="162" text-anchor="middle" class="sub">ask() MCP</text>
   </g>
 
   <!-- Flying question pulses (Orchestrator -> ALL Subagents) -->
-  <g class="q1"><circle cx="728" cy="148" r="8" fill="#58a6ff"/><text x="728" y="152" text-anchor="middle" class="chip">?</text></g>
-  <g class="q2"><circle cx="728" cy="148" r="8" fill="#58a6ff"/><text x="728" y="152" text-anchor="middle" class="chip">?</text></g>
-  <g class="q3"><circle cx="728" cy="148" r="8" fill="#58a6ff"/><text x="728" y="152" text-anchor="middle" class="chip">?</text></g>
-  <g class="q4"><circle cx="728" cy="148" r="8" fill="#58a6ff"/><text x="728" y="152" text-anchor="middle" class="chip">?</text></g>
+  <g class="q1"><circle cx="722" cy="148" r="8" fill="#58a6ff"/><text x="722" y="152" text-anchor="middle" class="chip">?</text></g>
+  <g class="q2"><circle cx="722" cy="148" r="8" fill="#58a6ff"/><text x="722" y="152" text-anchor="middle" class="chip">?</text></g>
+  <g class="q3"><circle cx="722" cy="148" r="8" fill="#58a6ff"/><text x="722" y="152" text-anchor="middle" class="chip">?</text></g>
+  <g class="q4"><circle cx="722" cy="148" r="8" fill="#58a6ff"/><text x="722" y="152" text-anchor="middle" class="chip">?</text></g>
 
   <!-- Returning verified answers (ONLY YES Subagents -> Orchestrator) -->
-  <g class="r1"><circle cx="518" cy="76" r="8" fill="#3fb950"/><text x="518" y="80" text-anchor="middle" class="chip">✓</text></g>
-  <g class="r3"><circle cx="518" cy="172" r="8" fill="#3fb950"/><text x="518" y="176" text-anchor="middle" class="chip">✓</text></g>
+  <g class="r1"><circle cx="534" cy="76" r="8" fill="#3fb950"/><text x="534" y="80" text-anchor="middle" class="chip">✓</text></g>
+  <g class="r3"><circle cx="534" cy="172" r="8" fill="#3fb950"/><text x="534" y="176" text-anchor="middle" class="chip">✓</text></g>
 
   <!-- Bottom Minimal 4-Step Bar -->
   <g transform="translate(50, 278)">

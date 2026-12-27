@@ -10,7 +10,7 @@
 
 Works on folders of any size. Validated on **50–100 GB of chaotic documents** (PDFs, `.p7m`, drawings, scans, Excel, Word, emails, images) using **Gemini Helium Medium** as the orchestrator and **Muse Ember 1.1 Low** as subagents; compatible with any MCP client and backend.
 
-![How extended-context splits a project folder into cached subagent fragments](assets/architecture-v6.svg)
+![How extended-context splits a project folder into cached subagent fragments](assets/architecture-v7.svg)
 
 ## Recommended Model Pairing
 
