@@ -60,7 +60,7 @@
       @keyframes ask3 { 0%, 50% { opacity: 0; transform: translate(0, 0); } 53% { opacity: 1; } 68% { opacity: 1; transform: translate(-210px, 24px); } 72%, 100% { opacity: 0; transform: translate(-210px, 24px); } }
       @keyframes ask4 { 0%, 50% { opacity: 0; transform: translate(0, 0); } 53% { opacity: 1; } 68% { opacity: 1; transform: translate(-210px, 72px); } 72%, 100% { opacity: 0; transform: translate(-210px, 72px); } }
 
-      /* Step 4: YES glow & return, NO fade */
+      /* Step 4: YES glow and return, NO fade */
       @keyframes hitRing { 0%, 71% { stroke: #30363d; } 76%, 94% { stroke: #3fb950; } 100% { stroke: #30363d; } }
       @keyframes dimNode { 0%, 71% { opacity: 1; } 76%, 94% { opacity: 0.35; } 100% { opacity: 1; } }
       @keyframes badgeOn { 0%, 72% { opacity: 0; } 76%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
