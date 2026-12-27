@@ -18,8 +18,8 @@ The pairing is deliberately engineered to split **reasoning** from **exhaustive 
 
 | Role | Recommended model | Why |
 |---|---|---|
-| **Orchestrator** *(standard agent)* | **Gemini Helium Medium** | Strong reasoning and MCP tool use over verified facts—never wastes context on raw folder noise. |
-| **Subagents** *(default: `ember-low`)* | **Muse Ember 1.1 Low** | Sweet spot for parallel cached retrieval: `41/41` (`187/190` repeated) at `1.9 s` median, far fewer wasted `NO` tokens than `high` and much steadier than `minimal`. |
+| **Orchestrator** *(standard agent)* | **Gemini Helium Medium** | Chosen for strong reasoning and speed over verified facts—never wastes context on raw folder noise. |
+| **Subagents** *(default: `ember-low`)* | **Muse Ember 1.1 Low** | Chosen for raw speed, price, and accuracy: `41/41` (`187/190` repeated) at `1.9 s` median, far fewer wasted `NO` tokens than `high` and much steadier than `minimal`. |
 
 ## Architecture
 
