@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Animation showing a project folder literally chopped into four pieces that move directly into four Muse Ember 1.1 Low subagents, queried in parallel by the Gemini Helium Medium orchestrator, returning only verified YES answers.">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .lbl { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+      .sub { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+      .chip { font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0d1117; }
+      .step { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6e7681; }
+      .wire { fill: none; stroke: #252c35; stroke-width: 1.8; }
+
+      /* Empty folder shell stays behind dashed once pieces leave */
+      @keyframes shellFade {
+        0%, 24% { stroke: #484f58; fill: #161b22; opacity: 1; }
+        34%, 92% { stroke: #30363d; fill: #0d1117; opacity: 0.65; }
+        100% { stroke: #484f58; fill: #161b22; opacity: 1; }
+      }
+
+      /* Scissors / cut lines flash horizontally BETWEEN the 4 slices */
+      @keyframes cutFlash {
+        0%, 6% { opacity: 0; stroke-dashoffset: 132; }
+        10% { opacity: 1; stroke-dashoffset: 0; }
+        19% { opacity: 1; stroke-dashoffset: 0; }
+        25%, 100% { opacity: 0; stroke-dashoffset: 0; }
+      }
+
+      /* The 4 ACTUAL folder slices: chop apart (12-24%) -> fly directly into subagent slots (24-48%) -> stay docked (48-94%) -> return (100%)
+         Starting rects: x=56, w=120, h=22
+         y starts: s1=102, s2=124, s3=146, s4=168 (stacked flush inside the folder!)
+         Subagent slot centers (left-docked inside each 140x36 card at x=378..518):
+           target x=386 (dx=+330), scaleX(0.28) around left origin -> width becomes 33.6px
+           target y: A01=65 (dy=-37), A02=113 (dy=-11), A03=161 (dy=+15), Axx=209 (dy=+41)
+      */
+      @keyframes slice1 {
+        0%, 10% { transform: translate(0px, 0px) scaleX(1); opacity: 1; }
+        20%, 26% { transform: translate(0px, -14px) scaleX(1); opacity: 1; }
+        44%, 93% { transform: translate(330px, -37px) scaleX(0.28); opacity: 1; }
+        97% { transform: translate(330px, -37px) scaleX(0.28); opacity: 0; }
+        99%, 100% { transform: translate(0px, 0px) scaleX(1); opacity: 1; }
+      }
+      @keyframes slice2 {
+        0%, 10% { transform: translate(0px, 0px) scaleX(1); opacity: 1; }
+        20%, 28% { transform: translate(0px, -5px) scaleX(1); opacity: 1; }
+        46%, 93% { transform: translate(330px, -11px) scaleX(0.28); opacity: 1; }
+        97% { transform: translate(330px, -11px) scaleX(0.28); opacity: 0; }
+        99%, 100% { transform: translate(0px, 0px) scaleX(1); opacity: 1; }
+      }
+      @keyframes slice3 {
+        0%, 10% { transform: translate(0px, 0px) scaleX(1); opacity: 1; }
+        20%, 30% { transform: translate(0px, 5px) scaleX(1); opacity: 1; }
+        48%, 93% { transform: translate(330px, 15px) scaleX(0.28); opacity: 1; }
+        97% { transform: translate(330px, 15px) scaleX(0.28); opacity: 0; }
+        99%, 100% { transform: translate(0px, 0px) scaleX(1); opacity: 1; }
+      }
+      @keyframes slice4 {
+        0%, 10% { transform: translate(0px, 0px) scaleX(1); opacity: 1; }
+        20%, 32% { transform: translate(0px, 14px) scaleX(1); opacity: 1; }
+        50%, 93% { transform: translate(330px, 41px) scaleX(0.28); opacity: 1; }
+        97% { transform: translate(330px, 41px) scaleX(0.28); opacity: 0; }
+        99%, 100% { transform: translate(0px, 0px) scaleX(1); opacity: 1; }
+      }
+
+      /* Tiny labels on slices fade out right as slices shrink into slots */
+      @keyframes sliceTxtFade {
+        0%, 25% { opacity: 1; }
+        34%, 97% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+
+      /* Question dots fan from Orchestrator (x=728, y=148) to ALL 4 subagents (x=518) */
+      @keyframes ask1 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-210px, -72px); } 73%, 100% { opacity: 0; transform: translate(-210px, -72px); } }
+      @keyframes ask2 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-210px, -24px); } 73%, 100% { opacity: 0; transform: translate(-210px, -24px); } }
+      @keyframes ask3 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-210px, 24px); } 73%, 100% { opacity: 0; transform: translate(-210px, 24px); } }
+      @keyframes ask4 { 0%, 52% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 69% { opacity: 1; transform: translate(-210px, 72px); } 73%, 100% { opacity: 0; transform: translate(-210px, 72px); } }
+
+      /* Step 4: YES glow and return, NO dim */
+      @keyframes hitRing { 0%, 72% { stroke: #30363d; } 76%, 93% { stroke: #3fb950; } 98%, 100% { stroke: #30363d; } }
+      @keyframes dimNode { 0%, 72% { opacity: 1; } 76%, 93% { opacity: 0.35; } 98%, 100% { opacity: 1; } }
+      @keyframes badgeOn { 0%, 73% { opacity: 0; } 77%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+      @keyframes ret1 { 0%, 76% { opacity: 0; transform: translate(0, 0); } 79% { opacity: 1; } 92% { opacity: 1; transform: translate(210px, 72px); } 96%, 100% { opacity: 0; transform: translate(210px, 72px); } }
+      @keyframes ret3 { 0%, 78% { opacity: 0; transform: translate(0, 0); } 81% { opacity: 1; } 94% { opacity: 1; transform: translate(210px, -24px); } 98%, 100% { opacity: 0; transform: translate(210px, -24px); } }
+
+      /* Step bar highlights */
+      @keyframes st1 { 0%, 24% { fill: #f0883e; } 25%, 100% { fill: #6e7681; } }
+      @keyframes st2 { 0%, 24% { fill: #6e7681; } 25%, 51% { fill: #a371f7; } 52%, 100% { fill: #6e7681; } }
+      @keyframes st3 { 0%, 51% { fill: #6e7681; } 52%, 74% { fill: #58a6ff; } 75%, 100% { fill: #6e7681; } }
+      @keyframes st4 { 0%, 74% { fill: #6e7681; } 75%, 99% { fill: #3fb950; } 100% { fill: #6e7681; } }
+
+      @keyframes bar1 { 0%, 24% { opacity: 1; } 25%, 100% { opacity: 0.15; } }
+      @keyframes bar2 { 0%, 24% { opacity: 0.15; } 25%, 51% { opacity: 1; } 52%, 100% { opacity: 0.15; } }
+      @keyframes bar3 { 0%, 51% { opacity: 0.15; } 52%, 74% { opacity: 1; } 75%, 100% { opacity: 0.15; } }
+      @keyframes bar4 { 0%, 74% { opacity: 0.15; } 75%, 99% { opacity: 1; } 100% { opacity: 0.15; } }
+
+      .shell { animation: shellFade 12s ease-in-out infinite; }
+      .cut { stroke: #f0f6fc; stroke-width: 2; stroke-dasharray: 132; animation: cutFlash 12s ease-in-out infinite; }
+      .sl1 { transform-box: fill-box; transform-origin: left center; animation: slice1 12s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+      .sl2 { transform-box: fill-box; transform-origin: left center; animation: slice2 12s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+      .sl3 { transform-box: fill-box; transform-origin: left center; animation: slice3 12s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+      .sl4 { transform-box: fill-box; transform-origin: left center; animation: slice4 12s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+      .stxt { animation: sliceTxtFade 12s ease-in-out infinite; }
+
+      .q1 { animation: ask1 12s ease-in-out infinite; }
+      .q2 { animation: ask2 12s ease-in-out infinite; }
+      .q3 { animation: ask3 12s ease-in-out infinite; }
+      .q4 { animation: ask4 12s ease-in-out infinite; }
+
+      .hr { animation: hitRing 12s ease-in-out infinite; }
+      .dn { animation: dimNode 12s ease-in-out infinite; }
+      .bo { animation: badgeOn 12s ease-in-out infinite; }
+
+      .r1 { animation: ret1 12s ease-in-out infinite; }
+      .r3 { animation: ret3 12s ease-in-out infinite; }
+
+      .t1 { animation: st1 12s linear infinite; }
+      .t2 { animation: st2 12s linear infinite; }
+      .t3 { animation: st3 12s linear infinite; }
+      .t4 { animation: st4 12s linear infinite; }
+
+      .b1 { animation: bar1 12s linear infinite; }
+      .b2 { animation: bar2 12s linear infinite; }
+      .b3 { animation: bar3 12s linear infinite; }
+      .b4 { animation: bar4 12s linear infinite; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="900" height="320" rx="14"/>
+
+  <!-- Column Headers -->
+  <text x="116" y="34" text-anchor="middle" class="lbl">Project Folder</text>
+  <text x="448" y="34" text-anchor="middle" class="lbl">Subagents <tspan class="sub">(Muse Ember 1.1 Low)</tspan></text>
+  <text x="774" y="34" text-anchor="middle" class="lbl">Orchestrator <tspan class="sub">(Helium Mid)</tspan></text>
+
+  <!-- Subtle wires: Folder -> Subagents -->
+  <path d="M 184 113 C 280 113, 280 76, 378 76" class="wire"/>
+  <path d="M 184 135 C 280 135, 280 124, 378 124" class="wire"/>
+  <path d="M 184 157 C 280 157, 280 172, 378 172" class="wire"/>
+  <path d="M 184 179 C 280 179, 280 220, 378 220" class="wire"/>
+
+  <!-- Subtle wires: Subagents <-> Orchestrator -->
+  <path d="M 518 76 C 620 76, 620 148, 728 148" class="wire"/>
+  <path d="M 518 124 C 620 124, 620 148, 728 148" class="wire"/>
+  <path d="M 518 172 C 620 172, 620 148, 728 148" class="wire"/>
+  <path d="M 518 220 C 620 220, 620 148, 728 148" class="wire"/>
+
+  <!-- LEFT: Folder Outline (remains empty dashed after pieces leave) -->
+  <g transform="translate(50, 88)">
+    <path d="M 0 12 L 0 4 Q 0 0 4 0 L 42 0 L 52 10 L 128 10 Q 132 10 132 14 L 132 104 Q 132 108 128 108 L 4 108 Q 0 108 0 104 Z" stroke-width="1.5" stroke-dasharray="4 3" class="shell"/>
+  </g>
+  <text x="116" y="220" text-anchor="middle" class="sub">raw files</text>
+
+  <!-- CENTER: 4 Subagent Cards (slots sit empty until the actual folder pieces dock into them) -->
+  <g>
+    <rect x="378" y="58" width="140" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8" class="hr"/>
+    <rect x="386" y="65" width="34" height="22" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="430" y="80" class="sub">A01</text>
+    <text x="502" y="80" text-anchor="end" class="lbl bo" style="fill:#3fb950;">✓</text>
+  </g>
+
+  <g class="dn">
+    <rect x="378" y="106" width="140" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8"/>
+    <rect x="386" y="113" width="34" height="22" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="430" y="128" class="sub">A02</text>
+    <text x="502" y="128" text-anchor="end" class="sub bo">NO</text>
+  </g>
+
+  <g>
+    <rect x="378" y="154" width="140" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8" class="hr"/>
+    <rect x="386" y="161" width="34" height="22" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="430" y="176" class="sub">A03</text>
+    <text x="502" y="176" text-anchor="end" class="lbl bo" style="fill:#3fb950;">✓</text>
+  </g>
+
+  <g class="dn">
+    <rect x="378" y="202" width="140" height="36" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.8"/>
+    <rect x="386" y="209" width="34" height="22" rx="4" fill="#21262d" stroke="#30363d" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="430" y="224" class="sub">Axx</text>
+    <text x="502" y="224" text-anchor="end" class="sub bo">NO</text>
+  </g>
+
+  <text x="448" y="258" text-anchor="middle" class="sub" style="fill:#3fb950;">Σ = 100% of folder</text>
+
+  <!-- THE 4 ACTUAL FOLDER SLICES (chopped apart -> fly directly into subagent slots!) -->
+  <g class="sl1">
+    <rect x="56" y="102" width="120" height="22" rx="4" fill="#f0883e"/>
+    <text x="116" y="117" text-anchor="middle" class="chip stxt">piece 1</text>
+  </g>
+  <g class="sl2">
+    <rect x="56" y="124" width="120" height="22" rx="4" fill="#a371f7"/>
+    <text x="116" y="139" text-anchor="middle" class="chip stxt">piece 2</text>
+  </g>
+  <g class="sl3">
+    <rect x="56" y="146" width="120" height="22" rx="4" fill="#58a6ff"/>
+    <text x="116" y="161" text-anchor="middle" class="chip stxt">piece 3</text>
+  </g>
+  <g class="sl4">
+    <rect x="56" y="168" width="120" height="22" rx="4" fill="#3fb950"/>
+    <text x="116" y="183" text-anchor="middle" class="chip stxt">piece N</text>
+  </g>
+
+  <!-- Horizontal Cut Lines flashing between slices right before they separate -->
+  <line x1="50" y1="124" x2="182" y2="124" class="cut"/>
+  <line x1="50" y1="146" x2="182" y2="146" class="cut"/>
+  <line x1="50" y1="168" x2="182" y2="168" class="cut"/>
+
+  <!-- RIGHT: Orchestrator Node -->
+  <g>
+    <circle cx="774" cy="148" r="46" fill="#111c2d" stroke="#388bfd" stroke-width="2.2"/>
+    <text x="774" y="145" text-anchor="middle" class="lbl">ask()</text>
+    <text x="774" y="162" text-anchor="middle" class="sub">MCP tool</text>
+  </g>
+
+  <!-- Flying question pulses (Orchestrator -> ALL Subagents) -->
+  <g class="q1"><circle cx="728" cy="148" r="8" fill="#58a6ff"/><text x="728" y="152" text-anchor="middle" class="chip">?</text></g>
+  <g class="q2"><circle cx="728" cy="148" r="8" fill="#58a6ff"/><text x="728" y="152" text-anchor="middle" class="chip">?</text></g>
+  <g class="q3"><circle cx="728" cy="148" r="8" fill="#58a6ff"/><text x="728" y="152" text-anchor="middle" class="chip">?</text></g>
+  <g class="q4"><circle cx="728" cy="148" r="8" fill="#58a6ff"/><text x="728" y="152" text-anchor="middle" class="chip">?</text></g>
+
+  <!-- Returning verified answers (ONLY YES Subagents -> Orchestrator) -->
+  <g class="r1"><circle cx="518" cy="76" r="8" fill="#3fb950"/><text x="518" y="80" text-anchor="middle" class="chip">✓</text></g>
+  <g class="r3"><circle cx="518" cy="172" r="8" fill="#3fb950"/><text x="518" y="176" text-anchor="middle" class="chip">✓</text></g>
+
+  <!-- Bottom Minimal 4-Step Bar -->
+  <g transform="translate(50, 278)">
+    <rect x="0" y="0" width="184" height="3" rx="1.5" fill="#f0883e" class="b1"/>
+    <text x="92" y="21" text-anchor="middle" class="step t1">1 · Chop folder</text>
+
+    <rect x="206" y="0" width="184" height="3" rx="1.5" fill="#a371f7" class="b2"/>
+    <text x="298" y="21" text-anchor="middle" class="step t2">2 · Give each piece</text>
+
+    <rect x="412" y="0" width="184" height="3" rx="1.5" fill="#58a6ff" class="b3"/>
+    <text x="504" y="21" text-anchor="middle" class="step t3">3 · Ask all at once</text>
+
+    <rect x="618" y="0" width="184" height="3" rx="1.5" fill="#3fb950" class="b4"/>
+    <text x="710" y="21" text-anchor="middle" class="step t4">4 · Return YES only</text>
+  </g>
+</svg>
