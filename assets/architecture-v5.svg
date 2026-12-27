@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Animation showing a project folder literally chopped into four pieces that move directly into four Muse Ember 1.1 Low subagents, queried in parallel by the Gemini Helium Medium orchestrator, returning only verified YES answers.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Animation showing a project folder literally chopped into four pieces that move directly into four Muse Ember 1.1 Low subagents, queried in parallel by the Gemini Helium Medium orchestrator, returning only verified facts.">
   <defs>
     <style>
       .bg { fill: #0d1117; }
@@ -231,6 +231,6 @@
     <text x="504" y="21" text-anchor="middle" class="step t3">3 · Ask all at once</text>
 
     <rect x="618" y="0" width="184" height="3" rx="1.5" fill="#3fb950" class="b4"/>
-    <text x="710" y="21" text-anchor="middle" class="step t4">4 · Return YES only</text>
+    <text x="710" y="21" text-anchor="middle" class="step t4">4 · Return verified facts</text>
   </g>
 </svg>
