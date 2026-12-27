@@ -1,0 +1,26 @@
+[project]
+name = "extended-context"
+version = "1.0.0"
+description = "MCP server that gives any AI agent full-document access to large projects via parallel cached subagents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "pymupdf",
+    "pillow",
+    "python-docx",
+    "openpyxl",
+    "xlrd",
+    "pandas",
+    "python-pptx",
+    "extract-msg",
+    "lxml",
+    "anthropic",
+]
+
+[project.urls]
+Repository = "https://github.com/estwald11/extended-context"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

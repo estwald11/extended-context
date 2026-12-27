@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Animated diagram showing how extended-context splits a chaotic project folder into ~80k-token fragments, assigns each to a cached stateless subagent, fans out orchestrator questions concurrently, and returns only verified verbatim facts.">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 12; }
+      .panel-hi { fill: #161b22; stroke: #388bfd; stroke-width: 1.8; rx: 12; }
+      .panel-orch { fill: #131d2e; stroke: #58a6ff; stroke-width: 2; rx: 12; }
+      .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6edf3; }
+      .subtitle { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .label { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+      .tiny { font: 500 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+      .badge-text { font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+      .step-num { font: 700 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
+      .flow-line { fill: none; stroke: #30363d; stroke-width: 2; stroke-dasharray: 5 5; }
+      .flow-blue { fill: none; stroke: #388bfd; stroke-width: 2; stroke-dasharray: 6 6; opacity: 0.7; }
+      .flow-green { fill: none; stroke: #3fb950; stroke-width: 2; stroke-dasharray: 6 6; opacity: 0.7; }
+
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes dashFlowRev {
+        to { stroke-dashoffset: 24; }
+      }
+      .anim-dash { animation: dashFlow 1.2s linear infinite; }
+      .anim-dash-rev { animation: dashFlowRev 1.2s linear infinite; }
+
+      /* Stage highlight cycle (12s total) */
+      @keyframes pulseFolder {
+        0%, 20% { stroke: #f0883e; stroke-width: 2.2; }
+        25%, 100% { stroke: #30363d; stroke-width: 1.5; }
+      }
+      @keyframes pulseSplit {
+        0%, 14% { stroke: #30363d; stroke-width: 1.5; }
+        18%, 40% { stroke: #a371f7; stroke-width: 2.2; }
+        46%, 100% { stroke: #30363d; stroke-width: 1.5; }
+      }
+      @keyframes pulseAgents {
+        0%, 34% { opacity: 0.85; }
+        40%, 66% { opacity: 1; }
+        72%, 100% { opacity: 0.85; }
+      }
+      @keyframes hitAgent {
+        0%, 58% { stroke: #30363d; fill: #161b22; }
+        64%, 88% { stroke: #3fb950; fill: #12211a; }
+        94%, 100% { stroke: #30363d; fill: #161b22; }
+      }
+      @keyframes noAgent {
+        0%, 58% { stroke: #30363d; opacity: 1; }
+        64%, 88% { stroke: #30363d; opacity: 0.42; }
+        94%, 100% { stroke: #30363d; opacity: 1; }
+      }
+      @keyframes statusText1 {
+        0%, 22% { opacity: 1; }
+        25%, 100% { opacity: 0; }
+      }
+      @keyframes statusText2 {
+        0%, 22% { opacity: 0; }
+        25%, 47% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes statusText3 {
+        0%, 47% { opacity: 0; }
+        50%, 72% { opacity: 1; }
+        75%, 100% { opacity: 0; }
+      }
+      @keyframes statusText4 {
+        0%, 72% { opacity: 0; }
+        75%, 97% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes cacheGlow {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      @keyframes packetMove1 {
+        0%, 16% { opacity: 0; transform: translate(0, 0); }
+        20% { opacity: 1; transform: translate(0, 0); }
+        34% { opacity: 1; transform: translate(74px, 0); }
+        37%, 100% { opacity: 0; transform: translate(74px, 0); }
+      }
+      @keyframes fragToA {
+        0%, 30% { opacity: 0; transform: translate(0, 0); }
+        33% { opacity: 1; transform: translate(0, 0); }
+        46% { opacity: 1; transform: translate(72px, -82px); }
+        49%, 100% { opacity: 0; transform: translate(72px, -82px); }
+      }
+      @keyframes fragToB {
+        0%, 31% { opacity: 0; transform: translate(0, 0); }
+        34% { opacity: 1; transform: translate(0, 0); }
+        47% { opacity: 1; transform: translate(72px, -22px); }
+        50%, 100% { opacity: 0; transform: translate(72px, -22px); }
+      }
+      @keyframes fragToC {
+        0%, 32% { opacity: 0; transform: translate(0, 0); }
+        35% { opacity: 1; transform: translate(0, 0); }
+        48% { opacity: 1; transform: translate(72px, 38px); }
+        51%, 100% { opacity: 0; transform: translate(72px, 38px); }
+      }
+      @keyframes fragToD {
+        0%, 33% { opacity: 0; transform: translate(0, 0); }
+        36% { opacity: 1; transform: translate(0, 0); }
+        49% { opacity: 1; transform: translate(72px, 98px); }
+        52%, 100% { opacity: 0; transform: translate(72px, 98px); }
+      }
+      @keyframes qToA {
+        0%, 50% { opacity: 0; transform: translate(0, 0); }
+        53% { opacity: 1; transform: translate(0, 0); }
+        63% { opacity: 1; transform: translate(-80px, -89px); }
+        66%, 100% { opacity: 0; transform: translate(-80px, -89px); }
+      }
+      @keyframes qToB {
+        0%, 50% { opacity: 0; transform: translate(0, 0); }
+        53% { opacity: 1; transform: translate(0, 0); }
+        63% { opacity: 1; transform: translate(-80px, -29px); }
+        66%, 100% { opacity: 0; transform: translate(-80px, -29px); }
+      }
+      @keyframes qToC {
+        0%, 50% { opacity: 0; transform: translate(0, 0); }
+        53% { opacity: 1; transform: translate(0, 0); }
+        63% { opacity: 1; transform: translate(-80px, 31px); }
+        66%, 100% { opacity: 0; transform: translate(-80px, 31px); }
+      }
+      @keyframes qToD {
+        0%, 50% { opacity: 0; transform: translate(0, 0); }
+        53% { opacity: 1; transform: translate(0, 0); }
+        63% { opacity: 1; transform: translate(-80px, 91px); }
+        66%, 100% { opacity: 0; transform: translate(-80px, 91px); }
+      }
+      @keyframes ansFromA {
+        0%, 72% { opacity: 0; transform: translate(0, 0); }
+        75% { opacity: 1; transform: translate(0, 0); }
+        88% { opacity: 1; transform: translate(80px, 90px); }
+        92%, 100% { opacity: 0; transform: translate(80px, 90px); }
+      }
+      @keyframes ansFromC {
+        0%, 73% { opacity: 0; transform: translate(0, 0); }
+        76% { opacity: 1; transform: translate(0, 0); }
+        89% { opacity: 1; transform: translate(80px, -30px); }
+        93%, 100% { opacity: 0; transform: translate(80px, -30px); }
+      }
+      @keyframes yesBadge {
+        0%, 66% { opacity: 0; }
+        70%, 90% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes noBadge {
+        0%, 66% { opacity: 0; }
+        70%, 90% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+
+      .folder-box { animation: pulseFolder 12s ease-in-out infinite; }
+      .split-box { animation: pulseSplit 12s ease-in-out infinite; }
+      .agent-hit { animation: hitAgent 12s ease-in-out infinite; }
+      .agent-no { animation: noAgent 12s ease-in-out infinite; }
+      .agents-group { animation: pulseAgents 12s ease-in-out infinite; }
+      .cache-bar { animation: cacheGlow 2.4s ease-in-out infinite; }
+      .s1 { animation: statusText1 12s linear infinite; }
+      .s2 { animation: statusText2 12s linear infinite; }
+      .s3 { animation: statusText3 12s linear infinite; }
+      .s4 { animation: statusText4 12s linear infinite; }
+      .p1 { animation: packetMove1 12s ease-in-out infinite; }
+      .fa { animation: fragToA 12s ease-in-out infinite; }
+      .fb { animation: fragToB 12s ease-in-out infinite; }
+      .fc { animation: fragToC 12s ease-in-out infinite; }
+      .fd { animation: fragToD 12s ease-in-out infinite; }
+      .qa { animation: qToA 12s ease-in-out infinite; }
+      .qb { animation: qToB 12s ease-in-out infinite; }
+      .qc { animation: qToC 12s ease-in-out infinite; }
+      .qd { animation: qToD 12s ease-in-out infinite; }
+      .aa { animation: ansFromA 12s ease-in-out infinite; }
+      .ac { animation: ansFromC 12s ease-in-out infinite; }
+      .yb { animation: yesBadge 12s ease-in-out infinite; }
+      .nb { animation: noBadge 12s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" width="960" height="400" rx="14"/>
+
+  <!-- Header -->
+  <text x="32" y="34" class="title">extended-context — Turn Any Project Folder Into Instant Cached Context</text>
+  <text x="32" y="54" class="subtitle">Sum of all subagent contexts = 100% of the project folder. Subagents act as a tool for a standard orchestrator agent.</text>
+
+  <!-- Connecting paths: Folder -> Splitter -->
+  <line x1="184" y1="196" x2="256" y2="196" class="flow-line anim-dash"/>
+
+  <!-- Connecting paths: Splitter -> Subagents -->
+  <path d="M 412 196 C 446 196, 446 106, 480 106" class="flow-line anim-dash"/>
+  <path d="M 412 196 C 446 196, 446 166, 480 166" class="flow-line anim-dash"/>
+  <path d="M 412 196 C 446 196, 446 226, 480 226" class="flow-line anim-dash"/>
+  <path d="M 412 196 C 446 196, 446 286, 480 286" class="flow-line anim-dash"/>
+
+  <!-- Connecting paths: Subagents <-> Orchestrator -->
+  <path d="M 678 106 C 714 106, 714 196, 750 196" class="flow-blue anim-dash-rev"/>
+  <path d="M 678 166 C 714 166, 714 196, 750 196" class="flow-blue anim-dash-rev"/>
+  <path d="M 678 226 C 714 226, 714 196, 750 196" class="flow-blue anim-dash-rev"/>
+  <path d="M 678 286 C 714 286, 714 196, 750 196" class="flow-blue anim-dash-rev"/>
+
+  <!-- STAGE 1: Chaotic Folder -->
+  <g>
+    <rect x="28" y="84" width="156" height="224" class="panel folder-box"/>
+    <text x="44" y="108" class="step-num">STEP 1</text>
+    <text x="44" y="126" class="label">Chaotic Archive</text>
+    <text x="44" y="142" class="tiny">Any size, messy files</text>
+
+    <!-- File chips -->
+    <rect x="44" y="158" width="58" height="24" rx="5" fill="#2d1f1a" stroke="#f0883e" stroke-width="1"/>
+    <text x="73" y="174" text-anchor="middle" class="badge-text">PDF/.p7m</text>
+
+    <rect x="110" y="158" width="58" height="24" rx="5" fill="#1b2633" stroke="#58a6ff" stroke-width="1"/>
+    <text x="139" y="174" text-anchor="middle" class="badge-text">Drawings</text>
+
+    <rect x="44" y="190" width="58" height="24" rx="5" fill="#16281d" stroke="#3fb950" stroke-width="1"/>
+    <text x="73" y="206" text-anchor="middle" class="badge-text">XLS/XLSX</text>
+
+    <rect x="110" y="190" width="58" height="24" rx="5" fill="#251d33" stroke="#a371f7" stroke-width="1"/>
+    <text x="139" y="206" text-anchor="middle" class="badge-text">DOC/PPT</text>
+
+    <rect x="44" y="222" width="58" height="24" rx="5" fill="#2c2415" stroke="#d29922" stroke-width="1"/>
+    <text x="73" y="238" text-anchor="middle" class="badge-text">MSG/ZIP</text>
+
+    <rect x="110" y="222" width="58" height="24" rx="5" fill="#2d1c24" stroke="#f778ba" stroke-width="1"/>
+    <text x="139" y="238" text-anchor="middle" class="badge-text">Scans</text>
+
+    <text x="44" y="268" class="tiny">Copies deduplicated</text>
+    <text x="44" y="284" class="tiny">No access for agent</text>
+  </g>
+
+  <!-- STAGE 2: Deterministic Splitter -->
+  <g>
+    <rect x="256" y="102" width="156" height="188" class="panel split-box"/>
+    <text x="272" y="126" class="step-num" style="fill:#a371f7;">STEP 2</text>
+    <text x="272" y="144" class="label">Split &amp; Render</text>
+    <text x="272" y="160" class="tiny">Deterministic scripts</text>
+
+    <rect x="272" y="174" width="124" height="22" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="280" y="189" class="tiny">~80k tokens / piece</text>
+
+    <rect x="272" y="202" width="124" height="22" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="280" y="217" class="tiny">1-page cut overlap</text>
+
+    <rect x="272" y="230" width="124" height="22" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="280" y="245" class="tiny">Sharp 2000px tiles</text>
+
+    <text x="272" y="274" class="tiny">0 model calls</text>
+  </g>
+
+  <!-- STAGE 3: Subagent Pool -->
+  <g class="agents-group">
+    <text x="480" y="75" class="step-num" style="fill:#3fb950;">STEP 3 · CACHED, STATELESS SUBAGENTS</text>
+
+    <!-- Agent A01-01 (HIT) -->
+    <rect x="480" y="84" width="198" height="46" rx="8" class="panel agent-hit"/>
+    <text x="492" y="103" class="label">A01-01 <tspan class="tiny">Ember 1.1 Low</tspan></text>
+    <rect x="492" y="111" width="118" height="8" rx="4" fill="#238636" class="cache-bar"/>
+    <text x="616" y="119" class="tiny">cached 80k</text>
+    <g class="yb">
+      <rect x="634" y="90" width="36" height="16" rx="4" fill="#238636"/>
+      <text x="652" y="101" text-anchor="middle" class="badge-text">YES</text>
+    </g>
+
+    <!-- Agent A01-02 (NO) -->
+    <rect x="480" y="144" width="198" height="46" rx="8" class="panel agent-no"/>
+    <text x="492" y="163" class="label">A01-02 <tspan class="tiny">Ember 1.1 Low</tspan></text>
+    <rect x="492" y="171" width="118" height="8" rx="4" fill="#238636" class="cache-bar"/>
+    <text x="616" y="179" class="tiny">cached 79k</text>
+    <g class="nb">
+      <rect x="634" y="150" width="36" height="16" rx="4" fill="#30363d"/>
+      <text x="652" y="161" text-anchor="middle" class="badge-text">NO</text>
+    </g>
+
+    <!-- Agent A02-01 (HIT) -->
+    <rect x="480" y="204" width="198" height="46" rx="8" class="panel agent-hit"/>
+    <text x="492" y="223" class="label">A02-01 <tspan class="tiny">Ember 1.1 Low</tspan></text>
+    <rect x="492" y="231" width="118" height="8" rx="4" fill="#238636" class="cache-bar"/>
+    <text x="616" y="239" class="tiny">cached 80k</text>
+    <g class="yb">
+      <rect x="634" y="210" width="36" height="16" rx="4" fill="#238636"/>
+      <text x="652" y="221" text-anchor="middle" class="badge-text">YES</text>
+    </g>
+
+    <!-- Agent A0N (NO) -->
+    <rect x="480" y="264" width="198" height="46" rx="8" class="panel agent-no"/>
+    <text x="492" y="283" class="label">Axx-N <tspan class="tiny">…hundreds more</tspan></text>
+    <rect x="492" y="291" width="118" height="8" rx="4" fill="#238636" class="cache-bar"/>
+    <text x="616" y="299" class="tiny">cached 74k</text>
+    <g class="nb">
+      <rect x="634" y="270" width="36" height="16" rx="4" fill="#30363d"/>
+      <text x="652" y="281" text-anchor="middle" class="badge-text">NO</text>
+    </g>
+  </g>
+
+  <!-- STAGE 4: Orchestrator -->
+  <g>
+    <rect x="750" y="102" width="182" height="188" class="panel-orch"/>
+    <text x="766" y="126" class="step-num">STEP 4 · MCP TOOL</text>
+    <text x="766" y="144" class="label">Standard Agent</text>
+    <text x="766" y="160" class="tiny">Gemini Helium Medium</text>
+
+    <rect x="766" y="174" width="150" height="24" rx="5" fill="#0d1117" stroke="#388bfd" stroke-width="1"/>
+    <text x="774" y="190" class="tiny">Tool: ask(questions)</text>
+
+    <rect x="766" y="204" width="150" height="24" rx="5" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <text x="774" y="220" class="tiny">Tool: contents(dir)</text>
+
+    <text x="766" y="250" class="tiny">Sees only verified</text>
+    <text x="766" y="264" class="tiny">quotes [#doc p.page]</text>
+    <text x="766" y="278" class="tiny" style="fill:#58a6ff;">Holds the memory</text>
+  </g>
+
+  <!-- Animated moving packets -->
+  <g class="p1">
+    <rect x="178" y="187" width="14" height="18" rx="3" fill="#f0883e"/>
+  </g>
+
+  <g class="fa"><rect x="404" y="189" width="14" height="14" rx="3" fill="#a371f7"/></g>
+  <g class="fb"><rect x="404" y="189" width="14" height="14" rx="3" fill="#a371f7"/></g>
+  <g class="fc"><rect x="404" y="189" width="14" height="14" rx="3" fill="#a371f7"/></g>
+  <g class="fd"><rect x="404" y="189" width="14" height="14" rx="3" fill="#a371f7"/></g>
+
+  <g class="qa"><circle cx="752" cy="196" r="6" fill="#58a6ff"/></g>
+  <g class="qb"><circle cx="752" cy="196" r="6" fill="#58a6ff"/></g>
+  <g class="qc"><circle cx="752" cy="196" r="6" fill="#58a6ff"/></g>
+  <g class="qd"><circle cx="752" cy="196" r="6" fill="#58a6ff"/></g>
+
+  <g class="aa"><rect x="670" y="100" width="16" height="12" rx="3" fill="#3fb950"/></g>
+  <g class="ac"><rect x="670" y="220" width="16" height="12" rx="3" fill="#3fb950"/></g>
+
+  <!-- Bottom Timeline / Status Bar -->
+  <rect x="28" y="330" width="904" height="44" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <circle cx="48" cy="352" r="5" fill="#58a6ff" class="cache-bar"/>
+
+  <text x="64" y="356" class="label s1">1/4  Raw chaotic files are inventoried and deduplicated — the standard agent never gets direct folder access.</text>
+  <text x="64" y="356" class="label s2">2/4  Scripts split all files into ~80k-token pieces (1-page overlap). Σ subagent contexts = 100% of the project folder.</text>
+  <text x="64" y="356" class="label s3">3/4  Every subagent hears every question in parallel against its static cached prefix — NO memory carries over between calls.</text>
+  <text x="64" y="356" class="label s4">4/4  Quotes &amp; figures are checked against source text; only verified YES facts return to the orchestrator. NOs are dropped.</text>
+
+  <text x="916" y="356" text-anchor="end" class="tiny">Context: constant</text>
+</svg>

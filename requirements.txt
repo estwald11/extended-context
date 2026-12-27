@@ -1,0 +1,10 @@
+pymupdf
+pillow
+python-docx
+openpyxl
+xlrd
+pandas
+python-pptx
+extract-msg
+lxml
+anthropic

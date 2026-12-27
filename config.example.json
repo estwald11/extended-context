@@ -1,0 +1,181 @@
+{
+  "project": "Name of the project",
+  "root": "set by: python agents.py setup folder",
+  "agents": {
+    "model": "claude-haiku-5-5",
+    "effort": "low"
+  },
+  "agents_excel": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium"
+  },
+  "skip_folders": [
+    "_project_agents"
+  ],
+  "only": "",
+  "agents_hold": "original files",
+  "keep_loaded": "asked",
+  "data_dir": "~/.extended-context/my-project",
+  "piece_tokens": 80000,
+  "backend": "haiku",
+  "ocr_language": "ita",
+  "hold_idle_stop_hours": 14,
+  "backends": {
+    "haiku": {
+      "kind": "claude-cli",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 97000,
+      "parallel": 24,
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "parallel_call": 0
+    },
+    "haiku-api": {
+      "kind": "claude-api",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 97000,
+      "parallel": 64,
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "parallel_call": 0,
+      "key_env": "PIECE_API_KEY",
+      "files_days": 30,
+      "load_tokens_per_minute": 1800000
+    },
+    "haiku-medium": {
+      "kind": "claude-cli",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 97000,
+      "parallel": 8,
+      "model": "claude-haiku-5-5",
+      "effort": "medium"
+    },
+    "sonnet": {
+      "kind": "claude-cli",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 97000,
+      "parallel": 8,
+      "model": "claude-sonnet-5-6",
+      "effort": "low"
+    },
+    "ember-minimal": {
+      "kind": "responses-api",
+      "url": "https://api.meta.ai/v1",
+      "model": "muse-ember-1.1",
+      "effort": "minimal",
+      "key_env": "MODEL_API_KEY",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 200000,
+      "parallel": 64,
+      "max_output_tokens": 8000,
+      "files_days": 30,
+      "load_tokens_per_minute": 3000000,
+      "price": [
+        0.07,
+        0.002,
+        0.35
+      ]
+    },
+    "ember-low": {
+      "kind": "responses-api",
+      "url": "https://api.meta.ai/v1",
+      "model": "muse-ember-1.1",
+      "effort": "low",
+      "key_env": "MODEL_API_KEY",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 200000,
+      "parallel": 64,
+      "max_output_tokens": 8000,
+      "files_days": 30,
+      "load_tokens_per_minute": 3000000,
+      "price": [
+        0.07,
+        0.002,
+        0.35
+      ]
+    },
+    "ember-high": {
+      "kind": "responses-api",
+      "url": "https://api.meta.ai/v1",
+      "model": "muse-ember-1.1",
+      "effort": "high",
+      "key_env": "MODEL_API_KEY",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 200000,
+      "parallel": 64,
+      "max_output_tokens": 8000,
+      "files_days": 30,
+      "load_tokens_per_minute": 3000000,
+      "price": [
+        0.07,
+        0.002,
+        0.35
+      ]
+    },
+    "local-example": {
+      "kind": "openai-compatible",
+      "url": "http://localhost:11434/v1",
+      "model": "name-of-your-model",
+      "key_env": "",
+      "cache_minutes": 0,
+      "max_prompt_tokens": 97000,
+      "parallel": 1,
+      "options": {
+        "temperature": 0,
+        "seed": 1
+      },
+      "price": [
+        0,
+        0,
+        0
+      ]
+    },
+    "haiku-listen": {
+      "kind": "claude-cli",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 97000,
+      "parallel": 24,
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "parallel_call": 0,
+      "listen": true,
+      "thinking": "disabled"
+    },
+    "haiku-api-listen": {
+      "kind": "claude-api",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 97000,
+      "parallel": 64,
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "parallel_call": 0,
+      "key_env": "PIECE_API_KEY",
+      "files_days": 30,
+      "load_tokens_per_minute": 1800000,
+      "listen": true,
+      "thinking": "disabled"
+    },
+    "ember-listen": {
+      "kind": "responses-api",
+      "url": "https://api.meta.ai/v1",
+      "model": "muse-ember-1.1",
+      "effort": "minimal",
+      "key_env": "MODEL_API_KEY",
+      "cache_minutes": 60,
+      "max_prompt_tokens": 200000,
+      "parallel": 64,
+      "max_output_tokens": 8000,
+      "files_days": 30,
+      "load_tokens_per_minute": 3000000,
+      "price": [
+        0.07,
+        0.002,
+        0.35
+      ],
+      "listen": true,
+      "answer_effort": "high"
+    }
+  },
+  "bench_document": "part of the path of the document that bench.json asks about",
+  "ask_before_loading": 1.0
+}

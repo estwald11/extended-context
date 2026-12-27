@@ -1,0 +1,31 @@
+# Project data and local configuration stay on this machine
+config.json
+MAP*.md
+OVERVIEW.md
+bench.json
+bench_models.json
+bench_models/
+bench_varied.json
+
+# Secrets & environment
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Tooling & editors
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
