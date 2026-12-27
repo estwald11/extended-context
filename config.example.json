@@ -17,7 +17,7 @@
   "keep_loaded": "asked",
   "data_dir": "~/.extended-context/my-project",
   "piece_tokens": 80000,
-  "backend": "haiku",
+  "backend": "ember-low",
   "ocr_language": "ita",
   "hold_idle_stop_hours": 14,
   "backends": {

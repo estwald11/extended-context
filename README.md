@@ -12,12 +12,20 @@ Works on folders of any size. Validated on **50–100 GB of chaotic documents** 
 
 ![How extended-context splits a project folder into cached subagent fragments](assets/architecture.svg)
 
+## Recommended Model Pairing
+
+The pairing is deliberately engineered to split **reasoning** from **exhaustive reading**—cost-effective, fast, and precise (other MCP clients and backends remain supported):
+
+| Role | Recommended model | Why |
+|---|---|---|
+| **Orchestrator** *(standard agent)* | **Gemini Helium Medium** | Strong reasoning and MCP tool use over verified facts—never wastes context on raw folder noise. |
+| **Subagents** *(default: `ember-low`)* | **Muse Ember 1.1 Low** | Sweet spot for parallel cached retrieval: `41/41` (`187/190` repeated) at `1.9 s` median, far fewer wasted `NO` tokens than `high` and much steadier than `minimal`. |
+
 ## Architecture
 
-- **Orchestrator (standard agent):** Reasons, remembers the conversation, and calls `ask` / `contents` over MCP—never sees raw folder noise.
-- **Subagents (tool backend):** Hold one static ~80k-token raw slice each, run concurrently, and return only verified verbatim facts (`[#doc p.page]`) or `NO`. Pairing a capable orchestrator with cheap cached subagents keeps retrieval fast, precise, and low-cost.
+- **Subagents as a tool:** Each holds one static ~80k-token raw slice, runs concurrently, and returns only verified verbatim facts (`[#doc p.page]`) or `NO`.
 - **Constant context:** Every subagent call is stateless (`[cached prefix] + [single question]`). Questions, answers, and spreadsheet outputs are discarded after each turn (verified: identical prompt token count on the 1st and 10th call).
-- **Caching & keep-alive:** Uses provider-managed caches (e.g., Muse Ember `/files` + `/responses`) or 60-minute TTL caches kept warm by `agents.py hold` (pinging idle pieces at 50 min for ~1/20th of a load; auto-stops after 14 h).
+- **Caching & keep-alive:** Uses provider-managed caches (Muse Ember `/files` + `/responses`) or 60-minute TTL caches kept warm by `agents.py hold` (pinging idle pieces at 50 min for ~1/20th of a load; auto-stops after 14 h).
 - **Why API subagents:** Local CLI subscription subprocesses need ~0.16 GB RAM each—hundreds of concurrent agents hit PC RAM limits (~100 max on 32 GB, plus startup overhead). Cloud API backends run the entire pool in parallel with ~0 GB local RAM.
 
 ## Quick Start
@@ -44,7 +52,7 @@ Set `"backend"` in `config.json` (presets in [`config.example.json`](config.exam
 
 | Backend | Provider / Kind | Key env var |
 |---|---|---|
-| `ember-low` *(tested)* / `minimal` / `high` | Meta `responses-api` | `MODEL_API_KEY` |
+| `ember-low` *(default / recommended)* / `minimal` / `high` | Meta `responses-api` | `MODEL_API_KEY` |
 | `haiku-api` | Anthropic `claude-api` | `PIECE_API_KEY` |
 | `haiku` | Local `claude-cli` (RAM-limited) | — |
 | `local-example` | `openai-compatible` (Ollama, vLLM, etc.) | Optional |
