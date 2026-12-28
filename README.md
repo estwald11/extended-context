@@ -61,10 +61,12 @@ Set `"backend"` in `config.json` (presets in [`config.example.json`](config.exam
 
 ## TODO
 
-- [ ] **Test whether one subscription-backed CLI server can run many independent subagents concurrently.** Start with Codex App Server. A pool of 16 workers can queue thousands of pieces, but only 16 run at once. Can a shared process increase concurrency while keeping local RAM manageable?
-  - Verify supported subscription use and limits. Give each thread a distinct synthetic ~80k-token piece and check that answers and citations stay isolated.
-  - Scale from 1 to 10, 100 and, if permitted, 1,000 threads. Count queued requests, in-flight requests and overlapping response streams separately. Report server-side parallelism only where observable.
-  - Compare with the current CLI worker pool and API backend on the same workload. Record peak RAM across the process tree, child process count, throughput, round latency, throttling and quota use. Publish the highest sustainable concurrency in [benchmarks](docs/benchmarks.md).
+- [ ] **Test whether one subscription-backed CLI server can handle concurrent requests like the Muse Ember API.** The working `ember-low` backend sends many requests from one Python process. The current `claude-cli` backend launches a process per active call. Try one persistent Codex App Server with a separate conversation thread per piece. Inference still runs in the cloud.
+
+  1. Confirm supported subscription use and limits. Give each thread a distinct synthetic ~80k-token piece with a unique fact. Verify answers and citations stay isolated.
+  2. Compare all three approaches on the same workload. Start with 1 thread, then try 10, 50, 100, 500 and 1,000 as limits permit. Track queued requests, in-flight requests and overlapping response streams separately. Only report simultaneous provider-side inference if directly observable.
+  3. Measure peak RAM across the process tree, added RAM per active thread, child processes, throughput, round latency, throttling and quota use. Ask fresh questions against unchanged pieces to compare cold and warm runs. Record provider cache hits where visible.
+  4. Publish the highest sustainable concurrency and first bottleneck in [benchmarks](docs/benchmarks.md). The long-term target of 100,000 simultaneous readers represents 8 billion context tokens. Creating that many thread IDs alone would leave concurrency unproven.
 
 ## Docs & Tests
 
