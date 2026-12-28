@@ -59,6 +59,13 @@ Set `"backend"` in `config.json` (presets in [`config.example.json`](config.exam
 
 > API backends upload files to the provider for up to `files_days` (default `30`); remove anytime with `python agents.py delete-uploads`.
 
+## TODO
+
+- [ ] **Test whether one subscription-backed CLI server can run many independent subagents concurrently.** Start with Codex App Server. A pool of 16 workers can queue thousands of pieces, but only 16 run at once. Can a shared process increase concurrency while keeping local RAM manageable?
+  - Verify supported subscription use and limits. Give each thread a distinct synthetic ~80k-token piece and check that answers and citations stay isolated.
+  - Scale from 1 to 10, 100 and, if permitted, 1,000 threads. Count queued requests, in-flight requests and overlapping response streams separately. Report server-side parallelism only where observable.
+  - Compare with the current CLI worker pool and API backend on the same workload. Record peak RAM across the process tree, child process count, throughput, round latency, throttling and quota use. Publish the highest sustainable concurrency in [benchmarks](docs/benchmarks.md).
+
 ## Docs & Tests
 
 ```bash
